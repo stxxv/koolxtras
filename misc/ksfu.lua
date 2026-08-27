@@ -256,15 +256,17 @@ run(function()
             if callback then
                 repeat
                     task.spawn(function() -- spawn so it doesn't tax your performance !!
-                        for i,v in lplr.PlayerGui.AbilityGUI2.Frame:GetChildren() do
-                            if v.Name ~= 'Template' and v:IsA('Frame') then
-                                if v.Cooldown.Value ~= 0 then continue end
-                                if v.Button.KeyInput.Value ~= '' then
-                                    local input = ksfu.getInputEvent()
+                        if lplr.PlayerGui:FindFirstChild('AbilityGUI2'):FindFirstChild('Frame') then
+                            for i,v in lplr.PlayerGui.AbilityGUI2.Frame:GetChildren() do
+                                if v.Name ~= 'Template' and v:IsA('Frame') then
+                                    if v.Cooldown.Value ~= 0 then continue end
+                                    if v.Button.KeyInput.Value ~= '' then
+                                        local input = ksfu.getInputEvent()
 
-                                    if input then
-                                        input:FireServer(Enum.KeyCode[v.Button.KeyInput.Value])
-                                        replicatedStorage.ABILITY:FireServer(v.Button.KeyInput.Value)
+                                        if input then
+                                            input:FireServer(Enum.KeyCode[v.Button.KeyInput.Value])
+                                            replicatedStorage.ABILITY:FireServer(v.Button.KeyInput.Value)
+                                        end
                                     end
                                 end
                             end
